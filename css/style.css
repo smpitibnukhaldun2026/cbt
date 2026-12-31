@@ -597,3 +597,39 @@ button { cursor: pointer; }
   .nav-a.on::before { top: 10px; bottom: 10px; right: auto; width: 3px; height: auto; border-radius: 0 3px 3px 0; background: var(--gold-2); box-shadow: none; transform: scaleY(1); }
   .nav-a.on .ms { color: #fff; transform: scale(1.08); }
 }
+
+/* Hidup saat kursor mengarah (dashboard): kartu terangkat, ikon bergerak, tombol merespons */
+@media (hover: hover) and (pointer: fine) {
+  .metric { transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, border-color .3s ease; }
+  .metric:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(30, 64, 175, .14); border-color: #BFDBFE; }
+  .metric .ico { transition: transform .4s cubic-bezier(.2, .8, .2, 1), background-color .3s ease, color .3s ease; }
+  .metric:hover .ico { transform: scale(1.12) rotate(-6deg); background: var(--forest) !important; color: #fff !important; }
+  .metric:hover .ico .ms { color: #fff; }
+  .metric .v { transition: color .3s ease, transform .3s ease; display: inline-block; }
+  .metric:hover .v { transform: translateX(2px); }
+
+  .ticket { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .ticket:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30, 64, 175, .12); }
+  .ticket .t-ico { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .ticket:hover .t-ico { transform: rotate(-8deg) scale(1.08); }
+
+  .btn { transition: transform .2s ease, box-shadow .25s ease, background-color .2s ease, filter .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover .ms { transform: scale(1.15) rotate(8deg); }
+  .btn .ms { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .btn:active { transform: translateY(0) scale(.97); }
+
+  .chip, .seg button { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+  .chip:hover { transform: translateY(-1px); }
+  .seg button:hover:not(.on) { background: rgba(255, 255, 255, .6); transform: translateY(-1px); }
+
+  .card-forest { transition: transform .3s ease, box-shadow .3s ease; }
+  .card-forest:hover { transform: translateY(-2px); box-shadow: 0 22px 52px rgba(23, 37, 84, .3); }
+  .ann { transition: transform .3s ease, box-shadow .3s ease; }
+  .ann:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30, 64, 175, .1); }
+  .ann:hover .ann-ico { transform: rotate(-12deg) scale(1.15); }
+  .ann-ico { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes pulseSoft { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .35); } 50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); } }
+.metric .ico { animation: pulseSoft 2.8s ease-in-out infinite; }
+.metric:hover .ico { animation: none; }
