@@ -377,6 +377,7 @@
           '<div class="small mt-8">' + esc(t.pesan || '') + '</div>';
         if (r.pengguna) hasil += '<div class="tiny mt-8">Akun siswa: <b>' + (r.pengguna.siswaBaru || 0) + '</b> baru, <b>' + (r.pengguna.siswaDiperbarui || 0) + '</b> diperbarui, <b>' + (r.pengguna.siswaNonaktif || 0) + '</b> nonaktif (lulus/keluar, hasil tetap tersimpan)' +
           (r.pengguna.siswaNisGanda ? ', <b>' + r.pengguna.siswaNisGanda + '</b> NIS ganda dilewati' : '') + '.</div>';
+        if (r.pengguna && (r.pengguna.guruBaru || r.pengguna.guruDiperbarui !== undefined)) hasil += '<div class="tiny mt-8">Guru: <b>' + (r.pengguna.guruBaru || 0) + '</b> akun baru (masuk lewat SSO), <b>' + (r.pengguna.guruDiperbarui || 0) + '</b> diperbarui' + (r.pengguna.guruBelumAkun ? ', ' + r.pengguna.guruBelumAkun + ' belum punya akun (email kosong atau ganda)' : '') + '.</div>';
         if (r.siswa) hasil += '<div class="tiny mt-8">Siswa di Master Data: ' + (r.siswa.ambil || 0) + ' — ' + (r.siswa.baru || 0) + ' baru, ' + (r.siswa.ubah || 0) + ' berubah, ' + (r.siswa.hilang || 0) + ' tidak ada lagi (tidak dihapus).' +
           (r.siswa.tanpaNis ? ' ' + r.siswa.tanpaNis + ' siswa tanpa NIS dilewati.' : '') + '</div>';
         if (r.peringatan && r.peringatan.length) hasil += '<ul class="tiny mt-8" style="padding-left:18px">' + r.peringatan.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
