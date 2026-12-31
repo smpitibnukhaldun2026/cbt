@@ -27,13 +27,9 @@
     const bgEl = document.querySelector('.login-bg');
     if (bgEl) {
       if (uBg) {
-        bgEl.style.backgroundImage = 'linear-gradient(155deg, rgba(1,45,29,.68), rgba(0,26,16,.78)), url("' + uBg.replace(/"/g, '%22') + '")';
-        bgEl.style.backgroundSize = 'cover';
-        bgEl.style.backgroundPosition = 'center';
+        bgEl.style.setProperty('--bg-login', 'linear-gradient(155deg, rgba(23,37,84,.55), rgba(15,23,42,.7)), url("' + uBg.replace(/"/g, '%22') + '")');
       } else {
-        bgEl.style.backgroundImage = '';
-        bgEl.style.backgroundSize = '';
-        bgEl.style.backgroundPosition = '';
+        bgEl.style.removeProperty('--bg-login');
       }
     }
     document.querySelectorAll('[data-inst],[data-inst2]').forEach(function (x) { x.textContent = App.institusi(); });
