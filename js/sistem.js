@@ -175,7 +175,7 @@
               '<input class="input" data-in-logo value="' + esc(logoVal) + '" placeholder="Atau tempel URL logo (https://…)">' +
             '</div>' +
             '<div class="inset col gap-12">' +
-              '<div data-prev-bg style="width:100%;height:96px;border-radius:12px;background:radial-gradient(circle at 20% 20%, #0d4a32 0%, #012d1d 60%, #001a10 100%);background-size:cover;background-position:center;border:1px solid var(--line);display:flex;align-items:flex-end;padding:8px 10px;color:#fff;font-size:11.5px;font-weight:600">Pratinjau Background Login</div>' +
+              '<div data-prev-bg style="width:100%;height:96px;border-radius:12px;background:radial-gradient(circle at 20% 20%, #0d4a32 0%, #172554 60%, #001a10 100%);background-size:cover;background-position:center;border:1px solid var(--line);display:flex;align-items:flex-end;padding:8px 10px;color:#fff;font-size:11.5px;font-weight:600">Pratinjau Background Login</div>' +
               '<div class="row wrap" style="gap:8px">' +
                 '<label class="btn btn-forest btn-sm" style="cursor:pointer">' + ic('image') + '<span>Upload Background</span><input type="file" data-up-bg accept="image/jpeg,image/png,image/webp" hidden></label>' +
                 '<button class="btn btn-soft btn-sm" type="button" data-del-bg>' + ic('delete') + '<span>Reset Default</span></button>' +
@@ -208,7 +208,7 @@
           : ic('verified_user', 'fill');
         prevBg.style.backgroundImage = ub
           ? 'linear-gradient(155deg, rgba(1,45,29,.55), rgba(0,26,16,.72)), url("' + ub.replace(/"/g, '%22') + '")'
-          : 'radial-gradient(circle at 20% 20%, #0d4a32 0%, #012d1d 60%, #001a10 100%)';
+          : 'radial-gradient(circle at 20% 20%, #0d4a32 0%, #172554 60%, #001a10 100%)';
       }
       renderPrev();
       inLogo.addEventListener('input', renderPrev);

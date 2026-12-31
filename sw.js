@@ -5,7 +5,7 @@
  * - config.js & halaman HTML: jaringan dulu (agar URL API & versi baru cepat terpakai), cache sebagai cadangan.
  * Naikkan VERSI setiap rilis (samakan dengan ?v= di index.html & APP_VERSION di core.js).
  */
-const VERSI = '2.3.0';
+const VERSI = '2.4.0';
 const CACHE = 'pcbt-sb-' + VERSI;
 const INTI = [
   './', './index.html', './verify.html', './manifest.json', './css/style.css?v=' + VERSI,

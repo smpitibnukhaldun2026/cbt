@@ -202,7 +202,7 @@
     data.forEach(function (d, i) {
       const w = Math.min(bw * 0.68, 72), h = (d.v || 0) / top * ih, x = pad.l + i * bw + (bw - w) / 2, y = pad.t + ih - h;
       const isMax = o.sorot && d.v === max && max > 0;
-      s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + Math.max(h, d.v ? 2 : 0) + '" rx="5" fill="' + (isMax ? '#f6be39' : (d.c || o.warna || '#1B4332')) + '"><title>' + esc(d.l) + ': ' + d.v + '</title></rect>';
+      s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + Math.max(h, d.v ? 2 : 0) + '" rx="5" fill="' + (isMax ? '#f6be39' : (d.c || o.warna || '#1E40AF')) + '"><title>' + esc(d.l) + ': ' + d.v + '</title></rect>';
       if (d.v) s += '<text x="' + (x + w / 2) + '" y="' + (y - 4) + '" text-anchor="middle" style="fill:#414844;font-weight:600">' + (o.fmt ? o.fmt(d.v) : d.v) + '</text>';
       s += '<text x="' + (x + w / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + esc(String(d.l).length > 12 ? String(d.l).slice(0, 11) + '…' : d.l) + '</text>';
     });
@@ -217,8 +217,8 @@
     [0, 25, 50, 75, 100].forEach(function (t) { const y = pad.t + ih - t / max * ih; s += '<line class="gl" x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (pad.l - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + t + '</text>'; });
     const xy = pts.map(function (d, i) { return [pad.l + (pts.length > 1 ? i * step : iw / 2), pad.t + ih - d.v / max * ih]; });
     s += '<path d="M' + xy.map(function (p) { return p[0] + ',' + p[1]; }).join(' L') + ' L' + xy[xy.length - 1][0] + ',' + (pad.t + ih) + ' L' + xy[0][0] + ',' + (pad.t + ih) + 'Z" fill="rgba(27,67,50,.08)"/>';
-    s += '<polyline fill="none" stroke="#1B4332" stroke-width="2.5" stroke-linejoin="round" points="' + xy.map(function (p) { return p.join(','); }).join(' ') + '"/>';
-    xy.forEach(function (p, i) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#fff" stroke="#1B4332" stroke-width="2.5"><title>' + esc(pts[i].l) + ': ' + pts[i].v + '</title></circle>'; });
+    s += '<polyline fill="none" stroke="#1E40AF" stroke-width="2.5" stroke-linejoin="round" points="' + xy.map(function (p) { return p.join(','); }).join(' ') + '"/>';
+    xy.forEach(function (p, i) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#fff" stroke="#1E40AF" stroke-width="2.5"><title>' + esc(pts[i].l) + ': ' + pts[i].v + '</title></circle>'; });
     if (pts.length <= 10) pts.forEach(function (d, i) { s += '<text x="' + xy[i][0] + '" y="' + (H - 9) + '" text-anchor="middle">' + esc(String(d.l).slice(0, 12)) + '</text>'; });
     return s + '</svg>';
   };
