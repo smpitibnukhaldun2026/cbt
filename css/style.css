@@ -546,3 +546,10 @@ button { cursor: pointer; }
 .portal-kartu b { font: 700 16px var(--f-head); }
 .portal-kartu .muted { font-size: 13px; }
 .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+/* ===== Tema biru EdTech (login) ===== */
+.login-bg { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #3b82f6 100%) !important; background-image: none !important; }
+.login-bg::after { background: linear-gradient(180deg, rgba(15, 23, 42, .15), rgba(15, 23, 42, .40)) !important; }
+.btn-login { background: linear-gradient(90deg, #3b82f6, #1d4ed8) !important; }
+.tabs-glass button.on { color: #1d4ed8 !important; }
+.portal-kartu .ikon { background: #DBEAFE; color: #1D4ED8; }

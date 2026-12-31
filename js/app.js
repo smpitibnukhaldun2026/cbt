@@ -75,7 +75,7 @@
       '<div class="login"><div class="login-bg" aria-hidden="true"></div>' +
       '<main class="glass" aria-labelledby="ttl">' +
         '<div class="brand-row"><div class="brand-mark" data-brand-logo="verified_user">' + App.logoHtml('verified_user') + '</div><div><div class="brand-name">ProctorCBT</div><div class="brand-sub" data-inst>' + esc(App.institusi()) + '</div></div></div>' +
-        '<h1 id="ttl">Login</h1><p class="sub">Selamat datang, masukkan kredensial sesi Anda</p>' +
+        '<h1 id="ttl">Login</h1><p class="sub">Online Exam Portal • Smart Exams, Better Future</p>' +
         '<div class="tabs-glass" role="tablist"><button type="button" role="tab" data-tab="siswa">Peserta Ujian</button><button type="button" role="tab" data-tab="staf">Guru &amp; Admin</button></div>' +
         '<form id="fSiswa" class="col gap-12" autocomplete="off" novalidate>' +
           '<label class="g-input tok"><span class="sr">Token akses ujian</span><input name="token" placeholder="Token Akses Ujian" maxlength="16" required autocapitalize="characters" spellcheck="false" inputmode="text">' + ic('vpn_key') + '</label>' +

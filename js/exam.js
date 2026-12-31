@@ -140,6 +140,11 @@
     root.innerHTML = '';
     const v = el('<div class="exam"><div class="ex-top">' + topIdentity(u, me) +
       '<button class="btn btn-on-dark btn-sm" data-out>' + ic('logout') + '<span>Keluar</span></button></div>' +
+      '<div class="portal-grid mb-16">' +
+        '<div class="portal-kartu"><div class="ikon">' + ic('person') + '</div><span class="tiny muted">Profil Siswa</span><b>' + esc(me.nama || '-') + '</b><span class="muted">NIS ' + esc(me.nis || '-') + (me.kelas ? ' • ' + esc(me.kelas) : '') + '</span></div>' +
+        '<div class="portal-kartu"><div class="ikon">' + ic('event') + '</div><span class="tiny muted">Ujian Berikutnya</span><b>' + esc(u.nama || '-') + '</b><span class="muted">' + (u.mulai ? P.fmtTgl(u.mulai, false) : '') + (u.mapel ? ' • ' + esc(u.mapel) : '') + '</span></div>' +
+        '<div class="portal-kartu"><div class="ikon">' + ic('campaign') + '</div><span class="tiny muted">Pengumuman</span><b>Informasi Ujian</b><span class="muted">' + esc((App.info && App.info.PENGUMUMAN_LOGIN) || 'Tidak ada pengumuman.') + '</span></div>' +
+      '</div>' +
       '<div class="instr card" style="padding:30px">' +
         '<span class="label">Instruksi Ujian</span><h1 style="margin-top:6px">' + esc(u.nama) + '</h1>' +
         '<p class="muted" style="margin-top:4px">' + esc(u.mapel) + (u.ruang ? ' • ' + esc(u.ruang) : '') + '</p>' +
