@@ -36,19 +36,6 @@
         bgEl.style.backgroundPosition = '';
       }
     }
-    /* Dashboard admin/staf (.shell) memakai foto yang sama, di belakang seluruh halaman */
-    const adaShell = !!document.querySelector('.shell');
-    if (adaShell && uBg) {
-      document.body.style.backgroundImage = 'linear-gradient(rgba(15,23,42,.6), rgba(15,23,42,.6)), url("' + uBg.replace(/"/g, '%22') + '")';
-      document.body.style.backgroundSize = 'cover';
-      document.body.style.backgroundPosition = 'center';
-      document.body.style.backgroundAttachment = 'fixed';
-    } else {
-      document.body.style.backgroundImage = '';
-      document.body.style.backgroundSize = '';
-      document.body.style.backgroundPosition = '';
-      document.body.style.backgroundAttachment = '';
-    }
     document.querySelectorAll('[data-inst],[data-inst2]').forEach(function (x) { x.textContent = App.institusi(); });
   };
 
