@@ -268,7 +268,8 @@
         '<span class="chip" data-ta>' + ic('calendar_month') + esc((App.info && App.info.TAHUN_AJARAN) || 'Tahun ajaran') + '</span></div>' +
       '<div class="metrics" data-metrics>' + '<div class="card skel" style="height:96px"></div>'.repeat(4) + '</div>' +
       '<div class="layout-3"><section class="stack"><div class="page-h" style="margin:0"><div><h2>Sesi Ujian Berlangsung &amp; Mendatang</h2><p>Pantau integritas ruang ujian berbasis sinkronisasi realtime</p></div><div class="seg" data-tabs></div></div><div class="stack" data-list><div class="card skel" style="height:120px"></div></div></section>' +
-      '<aside class="stack" data-side><div class="card-forest skel" style="height:520px;opacity:.4"></div></aside></div></div>');
+      '<aside class="stack" data-side><div class="card-forest skel" style="height:520px;opacity:.4"></div></aside></div>' +
+      '<div data-pengumuman class="mt-16"></div></div>');
     ctx.page.appendChild(v);
     $('[data-new]', v).onclick = function () { K.formUjian(null); };
     $('[data-q]', v).addEventListener('input', P.debounce(function (e) { q = e.target.value.toLowerCase(); renderList(); }, 150));
@@ -303,8 +304,8 @@
     function renderSide() {
       const it = data.integritas, tot = it.aman + it.peringatan + it.dq, pct = tot ? Math.round(it.aman / tot * 100) : 100;
       const maxH = Math.max.apply(null, data.hist.concat([1]));
+      $('[data-pengumuman]', v).innerHTML = '<div class="card ann"><span class="ann-ico">' + ic('campaign') + '</span><div><b class="ann-t">Pengumuman</b><p class="ann-p">' + esc((App.info && App.info.PENGUMUMAN_LOGIN) || 'Belum ada pengumuman.') + '</p></div></div>';
       $('[data-side]', v).innerHTML =
-        '<div class="card"><div class="label">Pengumuman</div><p class="small mt-8">' + esc((App.info && App.info.PENGUMUMAN_LOGIN) || 'Belum ada pengumuman.') + '</p></div>' +
         '<div class="card-forest stack"><div class="row between"><div><div class="label">Status Integritas Realtime</div><h3 class="mt-8">Pengawasan Sesi Hari Ini</h3></div><span class="av" style="background:var(--forest-2);color:var(--gold-soft)">' + ic('shield') + '</span></div>' +
         '<div class="inset-dark" style="background:rgba(1,45,29,.4)"><div class="donut">' + K.donut([{ v: it.aman, c: '#22c55e' }, { v: it.peringatan, c: '#ffdfa0' }, { v: it.dq, c: '#ef4444' }]) +
           '<div class="c"><b>' + pct + '%</b><span class="label" style="margin-top:4px">Integritas</span></div></div>' +

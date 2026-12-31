@@ -568,3 +568,18 @@ button { cursor: pointer; }
 .metric .v small { font: 500 14px var(--f-body); color: #64748B; }
 .metric .ico { width: 44px; height: 44px; border-radius: 50%; background: #DBEAFE; color: var(--forest); flex: none; }
 .metric .ico .ms { color: var(--forest); }
+
+/* Header & sidebar ala Stitch: judul sederhana, tanpa profil & status di sidebar (desktop) */
+.hdr > .grow { display: flex; align-items: center; }
+.hdr > .grow::before { content: 'ProctorCBT'; font: 700 18px/1.2 var(--f-head); color: var(--ink); }
+@media (min-width: 720px) {
+  .hdr .search, .hdr .sys-pill, .hdr .hdr-time, .hdr [data-cta], .hdr [data-bell] { display: none !important; }
+  .sb-prof, .sb-live { display: none !important; }
+  .sb-brand .brand-mark { background: #fff; }
+}
+/* Kartu pengumuman lebar penuh di bawah */
+.ann { display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--gold-2); }
+.ann-ico { color: var(--gold-deep); flex: none; margin-top: 2px; }
+.ann-t { font: 600 16px/24px var(--f-head); color: var(--ink); }
+.ann-p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); line-height: 22px; }
+.sb-nav .nav-a { border-radius: 10px; }
